@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### P05 Variant Settings
+
+- Keep Variant Settings edits in the draft until **Save**. Enable or disable Dex Exp immediately when the draft Trainer Advancement mode changes, and retain the Data Revamp compatibility rule at Save. In offline tests, an unchanged Data Revamp Save preserved an absent or explicitly false Dex Exp record when the disabled checkbox was omitted, with zero setter calls or reload prompts. The two focused suites passed 15/15. [Offline regression](tests/variant-settings-submit-boundary.test.mjs)
+- Preserve omitted hidden world preferences on Save, including `advancementRework`. Explicitly submitted values and visible unchecked controls still save. [Offline regression](tests/variant-settings-hidden-preference.test.mjs)
+
+The native GM trial verified Variant Settings Cancel, Data Revamp Save and reload, unchanged Save without a reload prompt, and persisted readback. The disposable world and three original runtime files were restored. [Status checkpoint](docs/STATUS.md#native-variant-settings-verification-2026-11-28-utc)
+
 ### P05 bounded trainer-advancement host native verification
 
 - Record independently accepted **356/356 focused portable tests** and a disposable native host check: four actual-global observations, one reload, canonical PTUUser/configuration qualification, owned test-Setting cleanup and verified process cessation.

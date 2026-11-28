@@ -65,7 +65,13 @@ export class VariantSettings extends PTUSettingsMenu {
 
     /** @override */
     async _updateObject(event, data) {
+        // Foundry omits the disabled Dex Exp checkbox from a Data Revamp submission.
+        if (event.type === "submit" && Object.hasOwn(data, "trainerAdvancement") &&
+            data.trainerAdvancement === "data-revamp" && !Object.hasOwn(data, "useDexExp")) {
+            data = { ...data, useDexExp: false };
+        }
         await super._updateObject(event, data);
+        if (event.type !== "submit") return;
 
         if(game.settings.get("ptu", "variant.trainerAdvancement") === "data-revamp" && game.settings.get("ptu", "variant.useDexExp")) {
             return game.settings.set("ptu", "variant.useDexExp", false);
