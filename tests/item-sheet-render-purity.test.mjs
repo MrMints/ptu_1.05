@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import Handlebars from 'handlebars';
 import {prerequisiteView} from '../src/util/acquisition.js';
 import {SKILLS} from '../src/util/skills.js';
 
@@ -25,7 +26,10 @@ async function harness({editable=true, aliased=false, img='icons/svg/item-bag.sv
         constructor(source, actor) {this._source=duplicate(source); this.actor=actor; this.apps={}; this.rules=[];}
         get id() {return this._source._id;}
         get _id() {return this.id;}
-        get uuid() {return `${this.actor.uuid}.Item.${this.id}`;}
+        get uuid() {
+            const parent = this.pack ? `Compendium.${this.pack}` : this.actor.uuid;
+            return `${parent}.Item.${this.id}`;
+        }
         get type() {return this._source.type;}
         get name() {return this._source.name;}
         get img() {return this._source.img;}
@@ -94,7 +98,51 @@ async function harness({editable=true, aliased=false, img='icons/svg/item-bag.sv
         await Promise.resolve();
         assert.equal(completed,pending.length,'All queued renders and document updates completed.');
     }
-    return {actor,item,sibling,sheet,siblingSheet,writes,renders,forms,enrichments,snapshot,settle,game};
+    return {actor,item,sibling,sheet,siblingSheet,writes,renders,forms,enrichments,snapshot,settle,game,ItemClass,makeSheet};
+}
+
+const rulesPartial = Handlebars.compile(await readFile(
+    new URL('../static/templates/partials/rules/rule-partial.hbs', import.meta.url), 'utf8'));
+const hugePower = JSON.parse(await readFile(
+    new URL('../packs/abilities/_source/oNB76oqVYrjhYd7W.json', import.meta.url), 'utf8'));
+
+for (const [label, pack, expected] of [
+    ['locked compendium Item', 'ptu.abilities', 'Compendium.ptu.abilities.Item.oNB76oqVYrjhYd7W'],
+    ['Actor-owned Item', null, 'Actor.actor00000000001.Item.oNB76oqVYrjhYd7W']
+]) {
+    test(`Rules UUID field displays the opened ${label}'s computed UUID`, async () => {
+        const h = await harness({editable: pack === null, aliased: true});
+        const item = new h.ItemClass(hugePower, pack ? null : h.actor);
+        item.pack = pack;
+        if (!pack) h.actor.items.push(item);
+        const sheet = h.makeSheet(item);
+        const source = item.toObject();
+        const before = h.snapshot();
+        assert.equal(Object.hasOwn(source, 'uuid'), false);
+        assert.equal(item.uuid, expected);
+
+        const view = await sheet.getData();
+        await h.settle();
+        assert.equal(view.editLocked, pack !== null);
+        assert.equal(h.forms.length, source.system.rules.length);
+        for (const [index, form] of h.forms.entries()) {
+            assert.equal(form.options.item, item);
+            assert.equal(form.options.index, index);
+            assert.deepEqual(form.options.rule, source.system.rules[index]);
+        }
+        const html = rulesPartial(view, {helpers: {
+            localize: key => key, concat: (a, b) => a + b,
+            checked: value => value ? 'checked' : '', selectOptions: () => ''
+        }});
+        const field = html.match(/<label>UUID<\/label>\s*(<input\b[^>]*>)/)?.[1];
+        assert.ok(field, 'The Rules partial must render the UUID input.');
+        assert.match(field, /\sdisabled\b/);
+        assert.doesNotMatch(field, /\sname\s*=/);
+        assert.equal(field.match(/\bvalue="([^"]*)"/)?.[1], expected);
+        assert.deepEqual(item.toObject(), source);
+        assert.deepEqual(h.snapshot(), before);
+        assert.equal(h.writes.length, 0);
+    });
 }
 
 for (const editable of [true,false]) for (const aliased of [false,true]) {

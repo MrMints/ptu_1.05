@@ -228,3 +228,18 @@ The scoped Basic Ranged test finished 34/34 with no failures, cancellations, ski
 ## 2026-11-09 — Basic Ranged local acceptance
 
 Local acceptance is complete for the inactive Basic Ranged artifacts. Focused test `d1ef73` passed 34/34 and fixed-input CLI `3ab2f6` passed. Both terminated with exit 0. Independent postflight `7127de` preserved all reviewed file and historical working-prefix pins. Git authorship is unresolved. Publication and CI are held, and overall readiness is incomplete.
+
+## Ability Browser source labels
+
+The browser regression passed 7/7 checks on the foundation browser superclass. Browse, name search and source filtering kept each Item's pack-qualified link, including system and custom Items with the same name and ID. Labels sharing a source filter retained their distinct wording. The renderer escaped markup and omitted blank or missing sources. [Browser regression](../tests/ability-browser-source-label.test.mjs)
+
+The sheet regression rendered the Rules field for a locked compendium Item and an Actor-owned Item. In both cases it showed the opened Item's computed UUID, preserved the source and sibling state, and made zero writes. [Item sheet regression](../tests/item-sheet-render-purity.test.mjs)
+
+In Foundry V13 build 351 with PTU 4.4.3, both Ability rows and hover tooltips displayed `PTR Compendiums`. Each link opened the matching named Item sheet. Readback on November 27 at 23:09:34 UTC verified both original browser files after rollback. On November 28 the disabled **Rules → UUID** field on each sheet opened from the browser showed the following values.
+
+| Opened Ability | UUID read from the sheet |
+| --- | --- |
+| Huge Power | `Compendium.ptu.abilities.Item.oNB76oqVYrjhYd7W` |
+| Pure Power | `Compendium.ptu.abilities.Item.nuGa21WQ0QD07kQj` |
+
+Both identities matched. After the temporary sheet change, the installed and served module matched the original bytes at 18:28:02 UTC, and the client was reloaded. Huge Power mechanic activation remains a separate gate.

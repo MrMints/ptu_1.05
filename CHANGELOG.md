@@ -41,6 +41,10 @@ The native GM trial verified Variant Settings Cancel, Data Revamp Save and reloa
 - Validate the actual refresh/callback definitions with **233 focused tests** and an independently accepted isolated Foundry matrix: **eight scenarios, 35 stages, one reload**, preserved saved base modifiers, and cleanup of all nine synthetic Actors. Preserve the original 22-to-34 failure and earlier infrastructure failures in the [validation report](docs/validation/p05-disposable-sandbox.md).
 - Raw direct `prepareData()` re-entry is not claimed safe. Huge Power remains disabled, P05 is incomplete, and full portable verification remains subject to the normal final-head CI result. No Forge access, merge or release.
 
+### Ability source labels in the Compendium Browser
+
+Ability rows and their hover tooltips show each Item's stored source. Browse and name search keep the pack-specific link. Opening an Item sheet also shows its computed UUID in the read-only Rules field. Both Huge Power and Pure Power were verified in Foundry. [Validation and exact UUIDs](docs/STATUS.md#ability-browser-source-labels)
+
 ### P05 non-runtime Huge Power Ability drafts
 
 - Author separate core p320 and individually optional February 2016 playtest p5 drafts with complete source wording, the 13 declared Ability/base fields and independently proposed identities. Preserve inherited Huge/Pure Power and Echoes records; copy no executable rules, automation, permissions, provenance or migration stamps.

@@ -31,6 +31,7 @@ class PTUItemSheet extends foundry.appv1.sheets.ItemSheet {
         // Core render inputs may alias the owned Document/source. All presentation
         // defaults, including icons and token-panel flags, belong to detached data.
         data.item = foundry.utils.duplicate(data.item);
+        data.item.uuid = this.item.uuid;
         if(data.data) data.data = foundry.utils.duplicate(data.data);
         data.prerequisiteViews=[prerequisiteView(this.item)].filter(Boolean);
         data.config = CONFIG.PTU.data;
