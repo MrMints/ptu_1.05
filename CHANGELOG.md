@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### P05 Original Wish timing
+
+- A GM can use the standard Original Wish Move on a distinct linked recipient and confirm the target. Ordinary forward turns heal the recipient at the end of the caster’s next turn. The recipient’s initiative may change after confirmation if the same combatant stays active and combat membership is preserved.
+- Native tests verified stable within-round timing, stable rollover, and a receipt-triggered initiative reorder. In all three, a recipient at 20/101 reached 70/101 once and the caster stayed at 33 HP. Self-targeting, replacement Pokémon and cross-client settlement remain open. [Validation and limits](docs/validation/p05-wish-offline-foundations.md)
+
 ### P05 Variant Settings
 
 - Keep Variant Settings edits in the draft until **Save**. Enable or disable Dex Exp immediately when the draft Trainer Advancement mode changes, and retain the Data Revamp compatibility rule at Save. In offline tests, an unchanged Data Revamp Save preserved an absent or explicitly false Dex Exp record when the disabled checkbox was omitted, with zero setter calls or reload prompts. The two focused suites passed 15/15. [Offline regression](tests/variant-settings-submit-boundary.test.mjs)

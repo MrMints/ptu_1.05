@@ -1,5 +1,9 @@
 # Implementation status
 
+### Original Wish timing on a distinct linked recipient
+
+On Foundry 13.351 with PTU 4.4.3, the GM workflow passed three native cases in an uninterrupted session per case. Stable within-round and rollover cases retained the resolved HP and receipt after client reload. In the repaired initiative-reorder case, the recipient stayed at 20/101 when round 2 opened on the caster, reached 70/101 when that turn ended, and stayed at 70/101 after the following advance. The caster remained at 33 HP. The earlier interrupted encounter and the separate pre-repair failure are recorded in the validation report. Self-target, replacement and cross-client behavior remain open, as does PTU 05. [Evidence, workflow and rule sources](validation/p05-wish-offline-foundations.md)
+
 - Variant Settings persists changes on explicit **Save**. Dex Exp enables when a draft switches to Original and disables when it switches to Data Revamp, with zero writes or reload requests before Save. Saving Data Revamp still clears enabled Dex Exp, and saving a compatible mode preserves the choice. When the disabled Dex Exp checkbox was omitted on an unchanged Data Revamp Save, an absent record stayed absent and an explicit `false` record stayed present. Both cases made zero setter calls and requested no reload. The Save-boundary suite passed 9/9, bringing the two Variant suites to 15/15 offline. [Save and Dex Exp regression](../tests/variant-settings-submit-boundary.test.mjs)
 - An unchanged Save preserves either stored value of the hidden `advancementRework` preference when the form omits it. Both cases produced zero writes or reload requests. The suite passed 6/6, including ordinary Save of unchecked Tutor Points and an explicitly supplied hidden field. [Hidden-preference regression](../tests/variant-settings-hidden-preference.test.mjs)
 
