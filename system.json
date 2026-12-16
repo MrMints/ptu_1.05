@@ -1,0 +1,229 @@
+{
+  "id": "ptu",
+  "type": "system",
+  "title": "PTU 1.05 Classic v1.0.0-alpha.1 (TEST ONLY)",
+  "description": "The completion of the Pokemon Tabletop United TTRPG System made for FoundryVTT.",
+  "compatibility": {
+    "minimum": "13.345",
+    "verified": "13.350"
+  },
+  "version": "1.0.0-alpha.1",
+  "templateVersion": 2,
+  "authors": [
+    {
+      "name": "Trog",
+      "url": "https://github.com/animenerdfreddurst/pokemon_carbon"
+    },
+    {
+      "name": "npaisley"
+    },
+    {
+      "name": "highmongrel"
+    }
+  ],
+  "esmodules": [
+    "src/ptr.js"
+  ],
+  "socket": true,
+  "styles": [
+    "static/css/fonts.css",
+    "static/css/utils.css",
+    "static/css/main.css",
+    "static/css/tooltipster.css",
+    "static/css/progress-bar.css",
+    "static/css/tagify.css",
+    "static/css/nouislider.css",
+    "static/css/slider.css"
+  ],
+  "scripts": [
+    "static/js/tooltipster.js",
+    "static/js/tagify",
+    "static/js/tagify.polyfills.min.js",
+    "static/js/minisearch.index.min.js"
+  ],
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "js",
+        "hbs",
+        "json"
+      ]
+    }
+  },
+  "packs": [
+    {
+      "label": "Abilities",
+      "type": "Item",
+      "name": "abilities",
+      "path": "packs/abilities",
+      "system": "ptu"
+    },
+    {
+      "label": "Moves",
+      "type": "Item",
+      "name": "moves",
+      "path": "packs/moves",
+      "system": "ptu"
+    },
+    {
+      "label": "Features",
+      "type": "Item",
+      "name": "feats",
+      "path": "packs/feats",
+      "system": "ptu"
+    },
+    {
+      "label": "Edges",
+      "type": "Item",
+      "name": "edges",
+      "path": "packs/edges",
+      "system": "ptu"
+    },
+    {
+      "label": "Items",
+      "type": "Item",
+      "name": "items",
+      "path": "packs/items",
+      "system": "ptu"
+    },
+    {
+      "label": "Capabilities",
+      "type": "Item",
+      "name": "capabilities",
+      "path": "packs/capabilities",
+      "system": "ptu"
+    },
+    {
+      "label": "Habitats",
+      "type": "RollTable",
+      "name": "habitats",
+      "path": "packs/habitats",
+      "system": "ptu"
+    },
+    {
+      "label": "Rolltables",
+      "type": "RollTable",
+      "name": "rolltables",
+      "system": "ptu",
+      "path": "packs/rolltables"
+    },
+    {
+      "label": "Effects",
+      "type": "Item",
+      "name": "effects",
+      "path": "packs/effects",
+      "system": "ptu"
+    },
+    {
+      "label": "Species",
+      "type": "Item",
+      "name": "species",
+      "path": "packs/species",
+      "system": "ptu"
+    },
+    {
+      "label": "Macros",
+      "type": "Macro",
+      "name": "macros",
+      "system": "ptu",
+      "path": "packs/macros"
+    },
+    {
+      "label": "References",
+      "type": "Item",
+      "name": "references",
+      "system": "ptu",
+      "path": "packs/references"
+    },
+    {
+      "label": "Spirit Actions",
+      "type": "Item",
+      "name": "spirit-actions",
+      "system": "ptu",
+      "path": "packs/spirit-actions"
+    },
+    {
+      "label": "Journals",
+      "type": "JournalEntry",
+      "name": "journals",
+      "system": "ptu",
+      "path": "packs/journals"
+    },
+    {
+      "label": "Poké Edges",
+      "type": "Item",
+      "name": "poke-edges",
+      "path": "packs/poke-edges",
+      "system": "ptu"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "static/lang/en.json"
+    },
+    {
+      "lang": "es",
+      "name": "Spanish",
+      "path": "static/lang/es.json"
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Rolltables",
+      "sorting": "m",
+      "color": "#89a380",
+      "packs": [
+        "habitats",
+        "rolltables"
+      ]
+    },
+    {
+      "name": "Items",
+      "sorting": "a",
+      "color": "#9c85b7",
+      "packs": [
+        "abilities",
+        "capabilities",
+        "items",
+        "moves"
+      ],
+      "folders": [
+        {
+          "name": "Trainer",
+          "sorting": "a",
+          "color": "#4b98d2",
+          "packs": [
+            "edges",
+            "feats"
+          ]
+        },
+        {
+          "name": "Pokemon",
+          "sorting": "a",
+          "color": "#d26565",
+          "packs": [
+            "species",
+            "spirit-actions"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Automation & Information",
+      "sorting": "m",
+      "color": "#89a380",
+      "packs": [
+        "journals",
+        "references",
+        "macros",
+        "effects"
+      ]
+    }
+  ],
+  "url": "https://github.com/MrMints/ptu_1.05",
+  "manifest": "https://github.com/MrMints/ptu_1.05/releases/download/v1.0.0-alpha.1/system.json",
+  "download": "https://github.com/MrMints/ptu_1.05/releases/download/v1.0.0-alpha.1/system.zip"
+}
