@@ -1,47 +1,24 @@
-# Pokemon Tabletop United 1.05
-This is a forked version of the Pokemon Carbon system from [animenerdfreddurst](https://github.com/animenerdfreddurst/pokemon_carbon)
+# PTU 1.05 Classic v1.0.0-alpha.1 — TEST ONLY
 
-This fork restores standard PTU 1.05 terminology, repairs inherited content and bugs, and develops verified, assisted automation. The initial integration target is Foundry v13.351.
+**Not ready for campaign use.** This repository snapshot contains only release documentation and checksums. GitHub's generated **Source code** archives are not the Foundry system. Use the deliberately attached `system.json` and `system.zip` assets once the prerelease is published.
 
-Supported scope is **Generations 1–8 only**, using PTU 1.05 mechanics and approved supporting material. **Generation 9 and later are excluded.** Inherited development packs still contain excluded records; physical packaging/UI exclusion is pending. See the [scope policy](docs/SCOPE.md) for classification, compatibility and release requirements.
+## Install in Foundry
 
-Development is staged. Historical content recovery is not rules verification. Standard/revised selection and the complete move audit are not implemented yet. See [current status](docs/STATUS.md), the [roadmap](ROADMAP.md), and [changelog](CHANGELOG.md).
+1. Open a separate Foundry VTT 13.351 installation profile or user-data folder. Never install over your current PTU system or use a live world. Do not use Forge for this test.
+2. In **Setup → Game Systems → Install System**, paste the version-specific Manifest URL: `https://github.com/MrMints/ptu_1.05/releases/download/v1.0.0-alpha.1/system.json`. This URL is only usable after the prerelease is published. Foundry should then fetch the attached `system.zip`; no previous PTU installation is needed.
+3. Confirm the system title says **TEST ONLY**, then create a new disposable world. If your normal worlds appear, stop and close the test instance. For manual setup, verify [the checksums](SHA256SUMS.txt); extract the ZIP to the new empty `Data/systems/ptu` directory with its `system.json` directly inside. Do not overwrite any working files.
 
-## How to Install
+Foundry v13.351 is the intended test target. The manifest declares minimum v13.345 and inherits a verified marker of v13.350. This exact build was checked offline, not launched or tested in Foundry or Windows.
 
-### PTU 1.05 Classic
+## Included in this test
 
-The original Pokemon Tabletop United 1.05 system.
+- Inactive Evasion modifiers are ignored for Pokémon and Trainers.
+- Inactive Rage no longer blocks rolled Status Moves.
+- Speed stages adjust existing positive Trainer movement grants.
+- The Original Wish confirmation explains the Core rule; the GM still resolves it.
+- Starter Training rechecks the current Trainer and requester before creating a grant.
+- Agility Training suppresses the normal advisory only when the free-starter exception is supported by saved evidence.
 
-No validated release is published by this development batch. Do not use the manifest download URL until the corresponding release exists.
+Full Echoes of the Future, later offline fixes, the full rules audit and upgrade validation are not included. Inherited development compendiums still contain unsupported and unverified records, including Generation 9 or later. This is not a migration or production release.
 
-For development, install Node.js 22 or newer and pnpm 11.25.0, then run:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm test
-pnpm validate
-pnpm packs:verify
-pnpm build
-```
-
-The build creates `dist/system.zip` and `dist/system.json`. Extract the archive into an isolated Foundry user-data `Data/systems/ptu` directory, or use `pnpm test:foundry:setup` for the disposable workspace installation. Never point tests at a campaign. Follow [testing instructions](docs/TESTING.md) for activation and startup.
-
-Readable JSON in `packs/*/_source/` is authoritative; databases are generated. The [recovery report](docs/data/recovery.json) records historical commits. [Source references](docs/data/references.json) record local document checksums and page references; supplied rulebooks remain local and are excluded from Git and installation archives.
-
-## Contributing and releases
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). Every PR must update the Unreleased changelog and document changes, validation, compatibility, limitations and references. Routine merges do not increment the version or publish a release. Release publication requires matching version/tag metadata and recorded integration evidence.
-
-## Special Thanks
-* [cswendrowski](https://github.com/cswendrowski) for starting Foundry
-* https://www.theworldofpokemon.com/ for their amazing pokedex entries 
-* npaisley for their work on the pokemon carbon system
-* animenerdfreddurst for making pokemon carbon; please take anything from this project for your own use.
-
-## Disclaimer
-Generative AI has been used on some or all portions of this project from the first committed changes of this fork and thereafter.
-
-## Copyright
-Pokémon © 2002-2025 Pokémon. © 1995-2025 Nintendo/Creatures Inc./GAME FREAK inc. TM, ® and Pokémon character names are trademarks of Nintendo.
-No copyright or trademark infringement is intended in using Pokémon content for the Pokemon Tabletop United 1.05 for FoundryVTT System.
+[Credits and ownership](CREDITS.md) · [Checksums](SHA256SUMS.txt)
