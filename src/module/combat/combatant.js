@@ -1,4 +1,5 @@
 import { PTUCondition } from "../item/index.js";
+import { acknowledgeWishEndTurn } from "../../util/wish.js";
 
 class PTUCombatant extends Combatant {
     get encounter() {
@@ -124,7 +125,7 @@ class PTUCombatant extends Combatant {
         Hooks.callAll("ptu.startTurn", this, encounter, game.user.id);
     }
 
-    async endTurn(options) {
+    async endTurn(options, wishTicket = undefined) {
         const round = options.round;
         const { actor, encounter } = this;
         if (!encounter || !actor) return;
@@ -139,6 +140,7 @@ class PTUCombatant extends Combatant {
         await this.update({ "flags.ptu.roundOfLastTurnEnd": round });
 
         Hooks.callAll("ptu.endTurn", this, encounter, game.user.id);
+        if (wishTicket !== undefined) acknowledgeWishEndTurn(wishTicket, this, encounter, actor, round);
     }
 
     /** @override */
