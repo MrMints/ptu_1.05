@@ -1,0 +1,119 @@
+name: Check the PTU alpha installer
+
+# The homepage publishes a pinned release, independent of the development PR.
+# Opt in by updating this file with the release revision and its two checksums.
+on:
+  pull_request:
+    branches: [master]
+    paths: ['.github/workflows/alpha-install.yml']
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+env:
+  TAG: v1.0.0-alpha.2
+  REVISION: a11c8da6014fb9d83f8c99d5f38427ce1153f3da
+  MANIFEST_HASH: d2bf92414517019c5e22e23e55e19294b5cc2c0b1e12aa77fc89bc2df71683a5
+  ZIP_HASH: 13c3a7f754e508711f0f7987b7bcb2e097bc3f9a32de5e8515aad49507e38428
+
+jobs:
+  documentation:
+    name: Documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            README.md
+            CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - name: Verify the PR, installation instructions, version and credits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True)
+          base, head = os.environ['BASE'], os.environ['HEAD']
+          assert git('rev-parse', 'HEAD').strip() == head
+          touched = set(git('diff', '--name-only', base+'...'+head).splitlines())
+          assert touched == {'README.md', 'CHANGELOG.md', '.github/workflows/alpha-install.yml'}, touched
+          event = json.loads(pathlib.Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+          body = event['pull_request']['body'] or ''
+          for title in ['Changes','Validation','Compatibility','Limitations','References']:
+              m = re.search(r'(?ms)^## '+title+r'\s*\n(.+?)(?=^## |\Z)', body)
+              assert m and len(m[1].strip()) >= 15, title
+          doc = pathlib.Path('README.md').read_text()
+          changelog = pathlib.Path('CHANGELOG.md').read_text()
+          tag, rev = os.environ['TAG'], os.environ['REVISION']
+          assert '## Unreleased' in changelog and '## '+tag[1:]+' - 2026-12-28' in changelog
+          assert doc.endswith('## Special Thanks'+git('show',base+':README.md').split('## Special Thanks')[1])
+          assert 'THIS LINK IS NOT VALID' not in doc and 'alpha.1' not in doc
+          raw = 'https://raw.githubusercontent.com/MrMints/ptu_1.05/'+rev+'/system.json'
+          assert doc.count(raw) == 2 and ']('+raw+')' in doc and '\n'+raw+'\n' in doc
+          root = 'https://github.com/MrMints/ptu_1.05/'
+          for link in ['releases/download/'+tag+'/system.zip','releases/download/'+tag+'/SHA256SUMS.txt',
+                       'releases/tag/'+tag,'blob/'+rev+'/Catalog.csv']:
+              assert ']('+root+link+')' in doc, link
+          for phrase in ['Install System','Manifest URL','Test only','disposable','13.351','offline','The Forge']:
+              assert phrase in doc, phrase
+          print('PR description, scope, changelog, raw manifest, links, warnings and credits verified.')
+          PY
+
+  validation:
+    name: Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download the public installer as a user and verify the actual assets
+        run: |
+          set -euo pipefail
+          url="https://github.com/MrMints/ptu_1.05/releases/download/$TAG"
+          fetch() { curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 600 --output "$2" "$1"; }
+          fetch "https://raw.githubusercontent.com/MrMints/ptu_1.05/$REVISION/system.json" raw.json
+          echo "$MANIFEST_HASH  raw.json" | sha256sum -c -
+          fetch "$url/system.json" system.json
+          cmp raw.json system.json
+          fetch "$url/SHA256SUMS.txt" SHA256SUMS.txt
+          printf '%s  system.json\n%s  system.zip\n' "$MANIFEST_HASH" "$ZIP_HASH" > expected.txt
+          cmp expected.txt SHA256SUMS.txt
+          fetch "$url/system.zip" system.zip
+          sha256sum -c expected.txt
+      - name: Inspect manifest, runtime files, packs and alpha limits
+        run: |
+          python3 - <<'PY'
+          import os, json, pathlib, zipfile
+          data = pathlib.Path('raw.json').read_bytes()
+          m = json.loads(data)
+          tag = os.environ['TAG']
+          base = 'https://github.com/MrMints/ptu_1.05/releases/download/'+tag+'/'
+          assert m['id']=='ptu' and 'v'+m['version']==tag and '(TEST ONLY)' in m['title']
+          assert m['download']==base+'system.zip' and m['manifest']==base+'system.json'
+          with zipfile.ZipFile('system.zip') as z:
+              assert z.testzip() is None and z.read('system.json')==data
+              assert len(z.namelist())==len({n.casefold() for n in z.namelist()})==6877
+              for n in z.namelist():
+                  parts=pathlib.PurePosixPath(n)
+                  assert not parts.is_absolute() and '..' not in parts.parts and '\\' not in n
+                  assert not n.lower().endswith(('.pdf','.env','.zip','.sqlite','.bak','~'))
+                  assert parts.parts[0] in {'css','images','static','src','packs','CHANGELOG.md','README.md','template.json','content-scope-status.json','system.json'}
+              assert len(m['packs'])==15
+              for p in m['packs']:
+                  folder = p['path']+'/'
+                  assert folder == 'packs/'+p['name']+'/'
+                  assert z.getinfo(folder+z.read(folder+'CURRENT').decode().strip()).file_size
+              for p in m['scripts']+m['esmodules']+m['styles']+[lang['path'] for lang in m['languages']]:
+                  assert z.getinfo(p).file_size, p
+              status=json.loads(z.read('content-scope-status.json'))
+              assert status['revision']=='R3' and status['dependencyBlockers']==0
+              assert status['catalog']['packaged']==7268 and status['catalog']['manualOrHeld']==4220
+              assert status['catalog']['unknown']==0 and not status['completeSupportedScope']
+          print('Verified the downloadable Alpha 2 ZIP and its 15 packs. Native checks remain separate.')
+          PY
