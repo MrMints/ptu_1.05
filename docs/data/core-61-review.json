@@ -1,0 +1,1650 @@
+{
+  "date": "2026-12-27",
+  "baseline": "be53a7c60c7293b30464c3fc2bc9234759c3fc16",
+  "version": "1.0.0-alpha.2",
+  "coreSHA256": "e5e0371031601c3ad0a04056771c17599a2d8826e5a5102ccd37f9b368108907",
+  "digestFormat": "SHA-256 over compact UTF-8 JSON in source key order, including _key. Candidate values are the verified pack readback with the LevelDB key restored.",
+  "rows": [
+    {
+      "identity": "moves.79nCOdXheYY2AXTB",
+      "name": "Maneuver: Push",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 54,
+      "role": "action",
+      "corePages": [
+        242,
+        240
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 4,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified",
+      "baseDigest": "389f10aa4be9abc91f335edf835ad6ddbec632936025082933e842a27fe5d55b",
+      "candidateDigest": "765052b4f96202afc62be0771a931d9f09b5241e9b027b714c841e925a338790"
+    },
+    {
+      "identity": "moves.BQydSEgKG2slhO9l",
+      "name": "Maneuver: Sprint",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 97,
+      "role": "action",
+      "corePages": [
+        242,
+        155
+      ],
+      "parent": null,
+      "expected": {
+        "ac": null,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Self",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified",
+      "baseDigest": "1260c18c293f84d2e9873af4baa020060467c49f411858191cb6aa7f8e7082a0",
+      "candidateDigest": "76305855ae964182adfd7603f484836c8463a3345558eb152095aed18aaa54c0"
+    },
+    {
+      "identity": "moves.EHk6fkrj1wuCHnCX",
+      "name": "Maneuver: Manipulate",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 122,
+      "role": "action",
+      "corePages": [
+        241,
+        247,
+        54,
+        108
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 2,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Range 6",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "effect correction",
+      "baseDigest": "1e2564ad587dcf823d5f9620187e76196595c1489b74c80e33f46a0cad53a289",
+      "candidateDigest": "b52e958cc5646704782d11cfcc30f01ae76159b3bb5890f638884ceeb6bc3268"
+    },
+    {
+      "identity": "moves.SY3j4DR2EGyRkvRr",
+      "name": "Maneuver: Disengage",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 251,
+      "role": "action",
+      "corePages": [
+        241,
+        39
+      ],
+      "parent": null,
+      "expected": {
+        "ac": null,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Self",
+        "actionOrFrequency": "Shift",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "8dc427c02af84511826af4986c60af670256923eec1aa8347f50ef18afa230c3",
+      "candidateDigest": "8dc427c02af84511826af4986c60af670256923eec1aa8347f50ef18afa230c3"
+    },
+    {
+      "identity": "moves.WEKEWAjdv0y0Rk50",
+      "name": "Maneuver: Intercept Melee",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 277,
+      "role": "action",
+      "corePages": [
+        242,
+        211,
+        63,
+        155
+      ],
+      "parent": null,
+      "expected": {
+        "ac": null,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Movement Range",
+        "actionOrFrequency": "Full interrupt",
+        "d20": null
+      },
+      "finding": "effect correction",
+      "baseDigest": "6fdd3873adc71f2ee5b4e3ed0bc03d38ae306e61f82576d3c0b3adc746bc0680",
+      "candidateDigest": "0e177f2db39c9bdbd1f9cbc30604b34c534125f5427e673587bab1e6d2cf18ec"
+    },
+    {
+      "identity": "moves.gBjnwPNmaFiIeqIs",
+      "name": "Maneuver: Grapple",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 360,
+      "role": "action",
+      "corePages": [
+        243,
+        413
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 4,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified and Wrap selector fixed",
+      "baseDigest": "f17799187dd9a7231e375744c71406401f052a5b001485eafbf88463f81f842b",
+      "candidateDigest": "c340852d359c3cdc6382c939cc396519264246ebd3df410841b93b28d883675c"
+    },
+    {
+      "identity": "moves.h0slhD40dRasSRXj",
+      "name": "Maneuver: Disarm",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 374,
+      "role": "action",
+      "corePages": [
+        241,
+        240
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 6,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified",
+      "baseDigest": "1cf8a5bd7a7d20a1779d4b41263112151e7fa3c436a4b663ff4d2ddea5018ff5",
+      "candidateDigest": "8da67f4f960c359f9a74237b10525c6890bc4d6e46b195f8e97289cc40ed5d03"
+    },
+    {
+      "identity": "moves.lhaZXnE2PfttWp41",
+      "name": "Maneuver: Attack of Opportunity",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 426,
+      "role": "action",
+      "corePages": [
+        241,
+        240,
+        159
+      ],
+      "parent": null,
+      "expected": {
+        "ac": null,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Free interrupt",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "b58bcf5fd35bc61e12de507d5d4f45cab2c47ad4ae06aa8a50e039a90115cf63",
+      "candidateDigest": "b58bcf5fd35bc61e12de507d5d4f45cab2c47ad4ae06aa8a50e039a90115cf63"
+    },
+    {
+      "identity": "moves.t7KycxYS3jTTFMZI",
+      "name": "Maneuver: Intercept Ranged",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 482,
+      "role": "action",
+      "corePages": [
+        242,
+        211,
+        63,
+        155
+      ],
+      "parent": null,
+      "expected": {
+        "ac": null,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Movement Range",
+        "actionOrFrequency": "Full interrupt",
+        "d20": null
+      },
+      "finding": "effect correction",
+      "baseDigest": "1a1cb2648042c52bc4624b49dcbc402ec5b099e8fd457053171c272028b69310",
+      "candidateDigest": "4e9e652666b8152daba28440afb68599edec5f8290ff154750e735aa401c3b51"
+    },
+    {
+      "identity": "moves.vINbKBHt2nQ7N37v",
+      "name": "Maneuver: Dirty Trick",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 494,
+      "role": "action",
+      "corePages": [
+        241,
+        55,
+        108
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 2,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified",
+      "baseDigest": "1b2e9542dfa4740034a0a5d88174af192344390584cc8b98f5294c57fca51d77",
+      "candidateDigest": "51a00b0aaf1c77a5a45aea9d8e6732815a3ada463d518e640c6c8c376c9c796c"
+    },
+    {
+      "identity": "moves.wF3ORK20xylO1ZGs",
+      "name": "Maneuver: Trip",
+      "family": "Maneuver",
+      "batch": "D3",
+      "ordinal": 501,
+      "role": "action",
+      "corePages": [
+        242,
+        240
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 6,
+        "damageBase": null,
+        "type": "Untyped",
+        "category": "Status",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "action cost clarified",
+      "baseDigest": "4b7e1b60233b77a5a5b6d7681f0fc3640418b4ef346233158e9a7dd5b5bb876c",
+      "candidateDigest": "f1491bc1638ff40411324593922588acbb3b978963938d8330e44dc96236ea40"
+    },
+    {
+      "identity": "moves.2XJtgNQPO9Wuxuoh",
+      "name": "Hidden Power Fairy",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 22,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Fairy",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 5
+      },
+      "finding": "values match",
+      "baseDigest": "62ca9f449e40f36ea6d890463a4b260edfe14d6bddc7f5f212e0bc4f1953993b",
+      "candidateDigest": "62ca9f449e40f36ea6d890463a4b260edfe14d6bddc7f5f212e0bc4f1953993b"
+    },
+    {
+      "identity": "moves.75kCfu3UnC1f5zqw",
+      "name": "Hidden Power Electric",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 53,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Electric",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 4
+      },
+      "finding": "values match",
+      "baseDigest": "add6198e4359cd4a9a8eab689eb987973990cb2e6bacb8608a54ebc38b2ca663",
+      "candidateDigest": "add6198e4359cd4a9a8eab689eb987973990cb2e6bacb8608a54ebc38b2ca663"
+    },
+    {
+      "identity": "moves.9ZewRKnuLutZ4Lz1",
+      "name": "Hidden Power Fighting",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 78,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Fighting",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 6
+      },
+      "finding": "values match",
+      "baseDigest": "945c5fdec458287f0c06bd0cacc4fef5814d25109dff16984274c5317bc05072",
+      "candidateDigest": "945c5fdec458287f0c06bd0cacc4fef5814d25109dff16984274c5317bc05072"
+    },
+    {
+      "identity": "moves.DOrhmlX22haR7Y7u",
+      "name": "Hidden Power Ice",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 116,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Ice",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 12
+      },
+      "finding": "values match",
+      "baseDigest": "15e1be0a9129ef3dfee4c71aad587a083391a6b73c323ec666e8dae1cff9fc46",
+      "candidateDigest": "15e1be0a9129ef3dfee4c71aad587a083391a6b73c323ec666e8dae1cff9fc46"
+    },
+    {
+      "identity": "moves.ExzI2o7g63xo7YG0",
+      "name": "Hidden Power Dragon",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 128,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Dragon",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 3
+      },
+      "finding": "values match",
+      "baseDigest": "98dce0306c85c6be9d157bc0e6b660a0c5764a5c68ee207f6baf05056fcb9a8a",
+      "candidateDigest": "98dce0306c85c6be9d157bc0e6b660a0c5764a5c68ee207f6baf05056fcb9a8a"
+    },
+    {
+      "identity": "moves.Fj51vpqZ2fvCgXCa",
+      "name": "Hidden Power Grass",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 134,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Grass",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 10
+      },
+      "finding": "values match",
+      "baseDigest": "59354f53752dc96b0e0f24fc80ded234992c697afb56075077d93ef045f1cc2c",
+      "candidateDigest": "59354f53752dc96b0e0f24fc80ded234992c697afb56075077d93ef045f1cc2c"
+    },
+    {
+      "identity": "moves.HZHpmphNOrYRrMYE",
+      "name": "Hidden Power Ghost",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 146,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Ghost",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 9
+      },
+      "finding": "values match",
+      "baseDigest": "0a3d021ea6576a7d58bd075bf71fa6d545cca8e70a9d924e4e2f622c6013323f",
+      "candidateDigest": "0a3d021ea6576a7d58bd075bf71fa6d545cca8e70a9d924e4e2f622c6013323f"
+    },
+    {
+      "identity": "moves.Nl3hCORiNWXK9vsa",
+      "name": "Hidden Power Dark",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 204,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Dark",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 2
+      },
+      "finding": "values match",
+      "baseDigest": "90f2c892286fb14b26bd0ea64eed02415a5c9ebe2c622f6dc8b78d5e60b298f8",
+      "candidateDigest": "90f2c892286fb14b26bd0ea64eed02415a5c9ebe2c622f6dc8b78d5e60b298f8"
+    },
+    {
+      "identity": "moves.QA4oQxwL8pSSKFOs",
+      "name": "Hidden Power Water",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 219,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Water",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 18
+      },
+      "finding": "values match",
+      "baseDigest": "c9d8164556a3c136417f079a524635586295e9f3b255859d79533c9cc7dae683",
+      "candidateDigest": "c9d8164556a3c136417f079a524635586295e9f3b255859d79533c9cc7dae683"
+    },
+    {
+      "identity": "moves.SD0qLIqjSL6RnNXT",
+      "name": "Hidden Power Poison",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 242,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Poison",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 14
+      },
+      "finding": "values match",
+      "baseDigest": "4632dfdd049b9a53e5d394837c5188c8893ceeb09f4eb840f2f509eb6a25bac5",
+      "candidateDigest": "4632dfdd049b9a53e5d394837c5188c8893ceeb09f4eb840f2f509eb6a25bac5"
+    },
+    {
+      "identity": "moves.SJRCEAMVN5IZXu0P",
+      "name": "Hidden Power Psychic",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 245,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Psychic",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 15
+      },
+      "finding": "values match",
+      "baseDigest": "c3fd163fe62514a5c80db3d391d7965b80faa7063694d27dbb019ad2f5f896ce",
+      "candidateDigest": "c3fd163fe62514a5c80db3d391d7965b80faa7063694d27dbb019ad2f5f896ce"
+    },
+    {
+      "identity": "moves.VgjZgAd4U0AqMrMU",
+      "name": "Hidden Power Rock",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 271,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Rock",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 16
+      },
+      "finding": "values match",
+      "baseDigest": "5a36c432ed9fe49a33b60aa51f10c7798446a69c0b34d4bd13409262e6453866",
+      "candidateDigest": "5a36c432ed9fe49a33b60aa51f10c7798446a69c0b34d4bd13409262e6453866"
+    },
+    {
+      "identity": "moves.WASECIZzJLankKuj",
+      "name": "Hidden Power Bug",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 276,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Bug",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 1
+      },
+      "finding": "values match",
+      "baseDigest": "9bafb8e234d4b494d1e73dd17c05cb143a1ce5cd2f4aab939c748f37c3526e12",
+      "candidateDigest": "9bafb8e234d4b494d1e73dd17c05cb143a1ce5cd2f4aab939c748f37c3526e12"
+    },
+    {
+      "identity": "moves.ZMPoHeLxkgIUjziy",
+      "name": "Hidden Power Ground",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 305,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Ground",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 11
+      },
+      "finding": "values match",
+      "baseDigest": "77d6991518a20c7a4404980e6912194f9102371fe181f8dad2308815a89864db",
+      "candidateDigest": "77d6991518a20c7a4404980e6912194f9102371fe181f8dad2308815a89864db"
+    },
+    {
+      "identity": "moves.eTDv4TBYegi7PS0m",
+      "name": "Hidden Power Flying",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 349,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Flying",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 8
+      },
+      "finding": "values match",
+      "baseDigest": "a7c2727e79bba9f12b7e49b6b80f1e824fe900eb94825da0335e2b7d14e38b0f",
+      "candidateDigest": "a7c2727e79bba9f12b7e49b6b80f1e824fe900eb94825da0335e2b7d14e38b0f"
+    },
+    {
+      "identity": "moves.sDwWMgFmtMfgXLY2",
+      "name": "Hidden Power Steel",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 480,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Steel",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 17
+      },
+      "finding": "values match",
+      "baseDigest": "2458a2102d2d507f1ba2478b6aa2a25c0e07a1cbf29c0ee841535e09e6bf3e80",
+      "candidateDigest": "2458a2102d2d507f1ba2478b6aa2a25c0e07a1cbf29c0ee841535e09e6bf3e80"
+    },
+    {
+      "identity": "moves.z44FQ7lMRVbMetkx",
+      "name": "Hidden Power Normal",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 530,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Normal",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 13
+      },
+      "finding": "values match",
+      "baseDigest": "b8a76d6e7f682d5c314e8bceaa07e2a4d231d8ff25b2f881030513f339c41d39",
+      "candidateDigest": "b8a76d6e7f682d5c314e8bceaa07e2a4d231d8ff25b2f881030513f339c41d39"
+    },
+    {
+      "identity": "moves.zc3aE8c8EAxTy6MD",
+      "name": "Hidden Power Fire",
+      "family": "Hidden Power",
+      "batch": "D3",
+      "ordinal": 536,
+      "role": "typed form",
+      "corePages": [
+        399,
+        305,
+        491,
+        200
+      ],
+      "parent": "moves.QyDgi8hL1jQLLhld",
+      "expected": {
+        "ac": 2,
+        "damageBase": 6,
+        "type": "Fire",
+        "category": "Special",
+        "range": "Burst 1",
+        "actionOrFrequency": "EOT",
+        "d20": 7
+      },
+      "finding": "values match",
+      "baseDigest": "02cfef81725fcc2b990a412e70f3151c762b2939cad69cdfbde22b2dec44c622",
+      "candidateDigest": "02cfef81725fcc2b990a412e70f3151c762b2939cad69cdfbde22b2dec44c622"
+    },
+    {
+      "identity": "moves.05PWG4kpSeiqoUrT",
+      "name": "Guster",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 2,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.St6x6ofobU8ztcts",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Flying",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "2367c8d0838fac8a10419c93c1a8da4a7e07ff058a0f8ff4cd3b67c437c72455",
+      "candidateDigest": "2367c8d0838fac8a10419c93c1a8da4a7e07ff058a0f8ff4cd3b67c437c72455"
+    },
+    {
+      "identity": "moves.0LrDQ92MC4CID0a8",
+      "name": "Zapper",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 3,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.v3QyNdZYDVwlG2tY",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Electric",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "bac9de76f53d780cf46c4af60fb7c8f3804c385e5c4e291d17473ba91fc7f631",
+      "candidateDigest": "bac9de76f53d780cf46c4af60fb7c8f3804c385e5c4e291d17473ba91fc7f631"
+    },
+    {
+      "identity": "moves.5gWOPh2ijVumjqwz",
+      "name": "Telekinetic+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 42,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.bYwetISXI1HZMl3M",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Normal",
+        "category": "Physical",
+        "range": "Range [Focus Rank]",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "63a2f01991a65a1e526b3a1e5223d4bf697aee63fd01f64ef701ef5298bf4c08",
+      "candidateDigest": "63a2f01991a65a1e526b3a1e5223d4bf697aee63fd01f64ef701ef5298bf4c08"
+    },
+    {
+      "identity": "moves.7yPoxV2lxMTmMTOi",
+      "name": "Firestarter+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 61,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.nAIkONF3gtaYfEyX",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Fire",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 4 → 3",
+      "baseDigest": "77902e1cb1d56a0b093d578a8aa62f75886bd577b8c99c7e3977f3602120a02d",
+      "candidateDigest": "92a69033f1ec0c2530cebe14a7392b6a539ddc95783d51f676b988c25dc2256a"
+    },
+    {
+      "identity": "moves.8hMva80gwctuZnE3",
+      "name": "Materializer+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 68,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.M4cCdF20AGXHoFm7",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Rock",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 4 → 3",
+      "baseDigest": "fa8bc408ca8946e4e18f82fa0198c21738dfd38e3de42bbc05fb3560ab9d0842",
+      "candidateDigest": "616372f81798cfd9d7db7497629e61f9913548aa9ed31d5161c88250cd4b7a54"
+    },
+    {
+      "identity": "moves.9LwNf8VRXrnRiPeo",
+      "name": "Special Zapper+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 74,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.v3QyNdZYDVwlG2tY",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Electric",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "6b65b2c6d13415b1360d7e9684602c4e668ee088a22d0b2cfd8d6706a47725e9",
+      "candidateDigest": "6b65b2c6d13415b1360d7e9684602c4e668ee088a22d0b2cfd8d6706a47725e9"
+    },
+    {
+      "identity": "moves.ATJpMEUabQZCEuT4",
+      "name": "Special Freezer",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 87,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.O0LMo4PRnTk008ds",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Ice",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "4e9a6a021be75b68296c7ea2a14b3fbb8b803eee014a960d06b48ca7e9fd9675",
+      "candidateDigest": "5f7a697bf7e2b1344ec9b27098758d9128f465e90c0d89eac25c59841515cf6a"
+    },
+    {
+      "identity": "moves.BJryBS0hPxa6S1KU",
+      "name": "Fountain",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 96,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.ut911FJQTWb21u98",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Water",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "8175942610f4f5988b65f87d63e660e361d963cc2f419c47d67863a20224d5de",
+      "candidateDigest": "8175942610f4f5988b65f87d63e660e361d963cc2f419c47d67863a20224d5de"
+    },
+    {
+      "identity": "moves.BpHAxmJq1S9MPFU5",
+      "name": "Telekinetic",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 100,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.bYwetISXI1HZMl3M",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Normal",
+        "category": "Physical",
+        "range": "Range [Focus Rank]",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "c506086b672151c1662ca036715cec8a696a5a8b45b350b425e799060d711bf5",
+      "candidateDigest": "c506086b672151c1662ca036715cec8a696a5a8b45b350b425e799060d711bf5"
+    },
+    {
+      "identity": "moves.CUS4UlnoCViCaCrC",
+      "name": "Freezer",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 109,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.O0LMo4PRnTk008ds",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Ice",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "69405eceb971a6cc182d65ec3ec1f4db860d7e2ae0fbc6615617c1837ae91687",
+      "candidateDigest": "69405eceb971a6cc182d65ec3ec1f4db860d7e2ae0fbc6615617c1837ae91687"
+    },
+    {
+      "identity": "moves.HntaLEeXdULHpp0s",
+      "name": "Special Fountain+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 149,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.ut911FJQTWb21u98",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Water",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "74319d679013465a72a53ee56b9b0677af695c2c9df986093e5ea098d9423f96",
+      "candidateDigest": "74319d679013465a72a53ee56b9b0677af695c2c9df986093e5ea098d9423f96"
+    },
+    {
+      "identity": "moves.KuuADP61vcdSyzCu",
+      "name": "Special Materializer",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 177,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.M4cCdF20AGXHoFm7",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Rock",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "065e1c3ac992063370f3d9c8d669ea629d45e54ef0678a9ec66e9eb9497e8a4a",
+      "candidateDigest": "6e9eeafa01c21d991617bb287c52c3d252e36d178d05580e65e0cfd342fe8725"
+    },
+    {
+      "identity": "moves.L6TxOTYUsmTpkdKn",
+      "name": "Materializer",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 178,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.M4cCdF20AGXHoFm7",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Rock",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "3a0c56fa8856e0551fb713edbda426ae636dbcbbb3b85d560b9c7cbc59c36075",
+      "candidateDigest": "3a0c56fa8856e0551fb713edbda426ae636dbcbbb3b85d560b9c7cbc59c36075"
+    },
+    {
+      "identity": "moves.MBWpjN2bupSivpwY",
+      "name": "Special Freezer+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 187,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.O0LMo4PRnTk008ds",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Ice",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "b249d322fb969e3860023db070e5fdac76be3bde8c886c24a112925b7edab721",
+      "candidateDigest": "b249d322fb969e3860023db070e5fdac76be3bde8c886c24a112925b7edab721"
+    },
+    {
+      "identity": "moves.MqM7Nbx742AK03FU",
+      "name": "Special Materializer+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 191,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.M4cCdF20AGXHoFm7",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Rock",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "ad2c926bc11903c7aed9cc875fe255274cf9efbb65bb91fb25245f878ce85b0c",
+      "candidateDigest": "ad2c926bc11903c7aed9cc875fe255274cf9efbb65bb91fb25245f878ce85b0c"
+    },
+    {
+      "identity": "moves.Tu8Tv8LPjtKM2Pa2",
+      "name": "Special Zapper",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 260,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.v3QyNdZYDVwlG2tY",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Electric",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "b0d7813e8acbc428c87775ce01d9fe054c689e2bb9513c67cfc91048b0e83882",
+      "candidateDigest": "615d801a02817401704223fba17ac1c9e5e126b5e7314bdec411b4902c578e78"
+    },
+    {
+      "identity": "moves.Ve4MO9HsuNxxxzGB",
+      "name": "Freezer+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 270,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.O0LMo4PRnTk008ds",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Ice",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 4 → 3",
+      "baseDigest": "463301cf1cf8c7ca4e903ef369418a8786b0056b4766b930406791b716a597dc",
+      "candidateDigest": "3a5c1c665acc409943b1ec92fb9bee53aab04cc2ddf0c1d9d0271941fb305a32"
+    },
+    {
+      "identity": "moves.WXdKidOLwfglEIlU",
+      "name": "Special Firestarter",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 281,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.nAIkONF3gtaYfEyX",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Fire",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "3f6e6a47c369dc6cdad9956d9477ae4eb41f7a4d64c3c1a1c1790321e5d6a87f",
+      "candidateDigest": "275aab04f21a77fc685929634e3c9ff108bc7413beaabf249b71d2d474b2c3bb"
+    },
+    {
+      "identity": "moves.Y5lqfbjthxVjnZB1",
+      "name": "Zapper+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 297,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.v3QyNdZYDVwlG2tY",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Electric",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "ab239239b98b265ca8019b386c21c9c3a8fa012da396f7d70ccfbf5d06703d04",
+      "candidateDigest": "ab239239b98b265ca8019b386c21c9c3a8fa012da396f7d70ccfbf5d06703d04"
+    },
+    {
+      "identity": "moves.Y9kza1lZG5mAXTnV",
+      "name": "Guster+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 298,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.St6x6ofobU8ztcts",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Flying",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 4 → 3",
+      "baseDigest": "88c8b9d1965c61eab85a5f5e994317447c531c80f38ec55d6babb906237a0ad0",
+      "candidateDigest": "39ecd121c7c418660bb7cbe77587c2959f6b692bab1685e2a9f51dce4300e615"
+    },
+    {
+      "identity": "moves.cKkSs0BvqnUJ4vzr",
+      "name": "Fountain+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 330,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.ut911FJQTWb21u98",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Water",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 4 → 3",
+      "baseDigest": "0480c1a885890b55b1d1789eecb68f655fb2231d297156aba6d2e8bfbf58fd71",
+      "candidateDigest": "847555d45c28f9b1af7e3e94b022428dd550d48631f55e5b5e1268b6fbe78332"
+    },
+    {
+      "identity": "moves.icYBiEuZggmnJLLR",
+      "name": "Special Fountain",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 389,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.ut911FJQTWb21u98",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Water",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "1b282d0eb33ad09cefbcc11a1f59d06944810d2831a95d1c8da7ee53bfc850de",
+      "candidateDigest": "7ae90e6655df79976332f20ef8a9cb620bd5d31f6a10c5665f2750087edb29e2"
+    },
+    {
+      "identity": "moves.jXOwE56CAc39Jpns",
+      "name": "Special Firestarter+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 399,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.nAIkONF3gtaYfEyX",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Fire",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "f3d1b58a7b68687f1a1899d363f9e86093f122f1c971fb34c1fcd001b2d01236",
+      "candidateDigest": "f3d1b58a7b68687f1a1899d363f9e86093f122f1c971fb34c1fcd001b2d01236"
+    },
+    {
+      "identity": "moves.kFK0vtRS040iobgB",
+      "name": "Special Telekinetic+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 409,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.bYwetISXI1HZMl3M",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Normal",
+        "category": "Special",
+        "range": "Range [Focus Rank]",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "0656cc4ede817f543bf5f69b09510ff8e86a338f6fa193084c283bbd55221871",
+      "candidateDigest": "0656cc4ede817f543bf5f69b09510ff8e86a338f6fa193084c283bbd55221871"
+    },
+    {
+      "identity": "moves.lZncFDpFHPDhMTxU",
+      "name": "Special Telekinetic",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 424,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.bYwetISXI1HZMl3M",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Normal",
+        "category": "Special",
+        "range": "Range [Focus Rank]",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "bcdb33c61deb1dc6b60bdc001b4dd7c0e93046fc88c8848c565abbfe3a18380f",
+      "candidateDigest": "d403ccba940811794bd853bcd16f3097af3c9d09d2b2e1d06714d45c8fe5870b"
+    },
+    {
+      "identity": "moves.lx8DEbOppTy2HjvH",
+      "name": "Special Guster+",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 428,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.St6x6ofobU8ztcts",
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Flying",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "1f3fad82e10dff0a76664379fb32eddf53a59d228f40f32d126e4d1410a2b4ba",
+      "candidateDigest": "1f3fad82e10dff0a76664379fb32eddf53a59d228f40f32d126e4d1410a2b4ba"
+    },
+    {
+      "identity": "moves.mmHmqBA6DzYVQFEN",
+      "name": "Firestarter",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 435,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.nAIkONF3gtaYfEyX",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Fire",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "3776ca75fdc5e1225d1433783c1cbe3cc3a74f5e8ea4c22e0b9e198dfa479208",
+      "candidateDigest": "3776ca75fdc5e1225d1433783c1cbe3cc3a74f5e8ea4c22e0b9e198dfa479208"
+    },
+    {
+      "identity": "moves.p6CRDPigogK2oTbl",
+      "name": "Special Guster",
+      "family": "Capability",
+      "batch": "D3",
+      "ordinal": 457,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237,
+        205
+      ],
+      "parent": "capabilities.St6x6ofobU8ztcts",
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Flying",
+        "category": "Special",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "AC 3 → 4",
+      "baseDigest": "61346f130b719c63d95263bf524427b460659c7d59e8dda2f70891e233272860",
+      "candidateDigest": "5a8a01e2e62105b03cb74ecdc11bc571fc1106d346cceef4d8de568231dac0be"
+    },
+    {
+      "identity": "moves.YiE3sLyJq5uzNYtM",
+      "name": "Struggle",
+      "family": "Struggle",
+      "batch": "D3",
+      "ordinal": 301,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 4,
+        "damageBase": 4,
+        "type": "Normal",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "939a7246cf6ca2c9fe96fe225fe24a05af9e0a6277bbae2c58044d0c4537fbdb",
+      "candidateDigest": "939a7246cf6ca2c9fe96fe225fe24a05af9e0a6277bbae2c58044d0c4537fbdb"
+    },
+    {
+      "identity": "moves.nYUO0fGbafZXaetx",
+      "name": "Struggle+",
+      "family": "Struggle",
+      "batch": "D3",
+      "ordinal": 441,
+      "role": "temporary Struggle",
+      "corePages": [
+        240,
+        33,
+        236,
+        237
+      ],
+      "parent": null,
+      "expected": {
+        "ac": 3,
+        "damageBase": 5,
+        "type": "Normal",
+        "category": "Physical",
+        "range": "Melee",
+        "actionOrFrequency": "Standard",
+        "d20": null
+      },
+      "finding": "values match",
+      "baseDigest": "072542da2aa634ac7751741505d436cfbe14f167ea7ecaaf470b2c1ee2e5c3a5",
+      "candidateDigest": "072542da2aa634ac7751741505d436cfbe14f167ea7ecaaf470b2c1ee2e5c3a5"
+    },
+    {
+      "identity": "feats.ttUnwGNh6FkJcUok",
+      "name": "Dilettante Rank 1",
+      "family": "Feature",
+      "batch": "E1c",
+      "ordinal": 599,
+      "role": "manual pair",
+      "corePages": [
+        60,
+        86
+      ],
+      "parent": "feats.txapHuYIqmQxYaEW",
+      "finding": "Four Training options missing from the picker",
+      "baseDigest": "4a2e602761bfaeebe2e5fe7123dde52ae873bcba5e823b37a18873832d1e242d",
+      "candidateDigest": "7ca047e50a0c5f89f46e352e1abe4ee8bfdac27d86c5d1bdbad914357f0a9ff3"
+    },
+    {
+      "identity": "poke-edges.F6F8l717rLFJtLkO",
+      "name": "Expand Horizons",
+      "family": "Pokémon Edge helper",
+      "batch": "E1b",
+      "ordinal": 10,
+      "role": "marker only",
+      "corePages": [
+        88,
+        202,
+        204,
+        205
+      ],
+      "parent": "feats.GGa7OT8dHc4RLIEj",
+      "finding": "Unconditional +3 TP modifier can duplicate an award",
+      "baseDigest": "f0899eaed7dc9f26663ae85af04d37bfbb9f5b1c7027232d33c0921b155d5544",
+      "candidateDigest": "9e504d06b79ec2aeebfcc4503881e960182321e990930d434a624c125a71af3e"
+    }
+  ]
+}
