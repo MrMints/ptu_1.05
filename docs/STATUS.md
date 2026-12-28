@@ -1,5 +1,9 @@
 # Implementation status
 
+### 2026-12-27 · Core audit and Alpha 2 preparation
+
+[All 61 requested records](validation/2026-12-27-core-61.md) have a source review. The historical cohort has 1,750 of 1,752 classifications with two unassigned holds. [Alpha 2](test-builds/v1.0.0-alpha.2/README.md) is staged separately for offline review. Alpha 1 remains the public test version.
+
 ### Original Wish timing on a distinct linked recipient
 
 On Foundry 13.351 with PTU 4.4.3, the GM workflow passed three native cases in an uninterrupted session per case. Stable within-round and rollover cases retained the resolved HP and receipt after client reload. In the repaired initiative-reorder case, the recipient stayed at 20/101 when round 2 opened on the caster, reached 70/101 when that turn ended, and stayed at 70/101 after the following advance. The caster remained at 33 HP. The earlier interrupted encounter and the separate pre-repair failure are recorded in the validation report. Self-target, replacement and cross-client behavior remain open, as does PTU 05. [Evidence, workflow and rule sources](validation/p05-wish-offline-foundations.md)

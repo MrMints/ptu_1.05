@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-27 · Core audit and Alpha 2 preparation
+
+- Reviewed 59 Move references, Dilettante Rank 1 and the Expand Horizons Pokémon Edge helper. Added a [record-level review](docs/validation/2026-12-27-core-61.md) with repeatable checks against the frozen sources.
+- Documented the [separate Alpha 2 candidate](docs/test-builds/v1.0.0-alpha.2/README.md), its manual rules and pending publication checks. The published installer and current project version are unchanged.
+
 ### P05 Original Wish timing
 
 - A GM can use the standard Original Wish Move on a distinct linked recipient and confirm the target. Ordinary forward turns heal the recipient at the end of the caster’s next turn. The recipient’s initiative may change after confirmation if the same combatant stays active and combat membership is preserved.
