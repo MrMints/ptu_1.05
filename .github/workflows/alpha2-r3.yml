@@ -1,61 +1,52 @@
-name: Stage the verified Alpha 2 R3 draft
+name: Publish the approved PTU Alpha 2 test build
 
+# Single manual promotion of draft 500500367, limited to the verified parent.
+# No checkout, repository scripts, user secrets, or other release targets.
 on:
   push:
     branches: ['release-assets/v1.0.0-alpha.2']
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
-  draft:
-    name: Upload the exact R3 files to an unpublished GitHub draft
-    if: github.repository == 'MrMints/ptu_1.05' && github.actor == 'MrMints' && github.event.before == '94487d28e49b5bf68594b54b008b65817f2e43bb' && github.run_attempt == 1 && !github.event.forced
+  prerelease:
+    name: Promote the approved Alpha 2 draft only
+    if: github.repository == 'MrMints/ptu_1.05' && github.actor == 'MrMints' && github.event.before == '6549a7b26243a59a91cf407b65d956c63ed3e536' && github.run_attempt == 1 && !github.event.forced
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - name: Check out Alpha 2 files
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: 94487d28e49b5bf68594b54b008b65817f2e43bb
-          persist-credentials: false
-      - name: Check out the pinned media from the same repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          ref: 053bb426446f8d0fc8bbbeb717bdc8afeddc7f54
-          path: media
-          persist-credentials: false
-          sparse-checkout: |
-            css
-            images
-            static
-      - name: Assemble and verify all three release files
-        run: |
-          set -euo pipefail
-          echo "Event actor $GITHUB_ACTOR"
-          echo '84d3c26d62e751132518f9017b430408e3ce96996f3cee86abe8addec83c0991  assembly/assemble.py' | sha256sum -c -
-          echo '35306e116614f6e6131975f72aa1e32c17cf9c8c31ce17adb54d35b93c5a3a27  assembly/release-notes.md' | sha256sum -c -
-          echo '28c405e33c166b9b97d1ae94dc84bd0418b570ee85fb757d29be14fd0301c719  SHA256SUMS.txt' | sha256sum -c -
-          python3 assembly/assemble.py media
-          sha256sum -c SHA256SUMS.txt
-          curl -fsSL --proto '=https' --retry 3 'https://raw.githubusercontent.com/MrMints/ptu_1.05/a11c8da6014fb9d83f8c99d5f38427ce1153f3da/system.json' | cmp - system.json
-      - name: Stage only this one prerelease, leaving it in draft
+      - name: Check all draft metadata and promote the exact release with its three verified asset IDs
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: MrMints/ptu_1.05
           TAG: v1.0.0-alpha.2
           TARGET: a11c8da6014fb9d83f8c99d5f38427ce1153f3da
           TITLE: 'PTU 1.05 Classic v1.0.0-alpha.2 — TEST ONLY'
+          RELEASE_ID: '500500367'
         run: |
           set -euo pipefail
+          endpoint="repos/$GH_REPO/releases/$RELEASE_ID"
+          gh api "$endpoint" > before.json
+          gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" > refs.json
+          jq -e 'length == 0' refs.json
           test "$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .sha)" = "$TARGET"
-          gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" > tag-refs.json
-          jq -e 'length == 0' tag-refs.json
-          gh api "repos/$GH_REPO/releases" --paginate --jq '.[].tag_name' > version-list.txt
-          if grep -Fxq "$TAG" version-list.txt; then echo 'Version already exists.' >&2; exit 1; fi
-          gh release create "$TAG" --target "$TARGET" --title "$TITLE" \
-            --notes-file assembly/release-notes.md --draft --prerelease \
-            system.json system.zip SHA256SUMS.txt
-          gh api "repos/$GH_REPO/releases" --paginate --jq '.[] | select(.tag_name == "v1.0.0-alpha.2") | {id, draft, prerelease, target_commitish, assets: [.assets[] | {name, size, digest, state}]}'
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          release = json.loads(pathlib.Path('before.json').read_bytes())
+          assert release['id'] == 500500367 and release['draft'] and release['prerelease']
+          assert release['tag_name'] == os.environ['TAG'] and release['name'] == os.environ['TITLE']
+          assert release['target_commitish'] == os.environ['TARGET']
+          notes = release['body'].replace(chr(13),'').strip().encode()
+          assert hashlib.sha256(notes).hexdigest() == 'b8691d6fd732a04d3ef2d569dce89c6a03b55cf5f008b9671e9cdc2aeeaf5d0e'
+          expected = {"SHA256SUMS.txt":[956932952,155,"sha256:28c405e33c166b9b97d1ae94dc84bd0418b570ee85fb757d29be14fd0301c719"],"system.json":[956932953,4728,"sha256:d2bf92414517019c5e22e23e55e19294b5cc2c0b1e12aa77fc89bc2df71683a5"],"system.zip":[956932947,1114828934,"sha256:13c3a7f754e508711f0f7987b7bcb2e097bc3f9a32de5e8515aad49507e38428"]}
+          assets = release['assets']
+          assert len(assets) == 3 and all(a['state']=='uploaded' for a in assets)
+          assert {a['name']:[a['id'],a['size'],a['digest']] for a in assets} == expected
+          print("Verified the draft, target, notes and three release asset digests.")
+          PY
+          gh api --method PATCH "$endpoint" -F draft=false -F prerelease=true -f make_latest=false > published.json
+          jq -e --arg tag "$TAG" '.tag_name == $tag and .draft == false and .prerelease and (.assets | length == 3)' published.json
+          jq -r .html_url published.json
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
