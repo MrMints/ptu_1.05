@@ -1,3 +1,12 @@
+import {
+    beginWishForward, finishWishForwardOutgoing, finishWishForwardSubmission, leaveWishForwardAtRoundBoundary,
+    beginWishInitiativeUpdate, hasTrackedOriginalWish, markWishForwardSubmission, noteWishForwardEntry,
+    observeWishForwardUpdate, observeWishInitiativeTurn,
+    resolveOriginalWishTurn, watchWishForwardOperation, wishEndTurnArguments,
+} from "../../util/wish.js";
+
+const exhaustedTurnOrder = Symbol("nextTurn exhausted the eligible combatants");
+
 class PTUCombat extends Combat {
     get expBudget() {
         let budget = 0;
@@ -141,14 +150,23 @@ class PTUCombat extends Combat {
     }
 
     async setMultipleInitiatives(initiatives) {
-        const currentId = this.combatant?.id
+        const currentId = this.combatant?.id;
         const updates = initiatives.map(({ id, value }) => ({
             _id: id,
             initiative: value
         }));
-        await this.updateEmbeddedDocuments("Combatant", updates);
-        // Ensure the current turn is preserved
-        if (currentId) await this.update({ turn: this.turns.findIndex((c) => c.id === currentId) });
+        const reindex = beginWishInitiativeUpdate(this, updates, () => game, () => foundry.utils.randomID());
+        try {
+            const updated = await this.updateEmbeddedDocuments("Combatant", updates);
+            if (currentId) {
+                const turn = this.turns.findIndex(c => c.id === currentId);
+                const options = reindex?.prepare(turn, updated) ?? {};
+                const result = await this.update({ turn }, options);
+                reindex?.confirm(result);
+            }
+        } finally {
+            reindex?.finish();
+        }
     }
 
     async resetActors() {
@@ -157,6 +175,7 @@ class PTUCombat extends Combat {
 
     /** @override */
     async nextTurn() {
+        noteWishForwardEntry(this);
         const turn = this.turn ?? -1;
 
         // Determine the next turn number
@@ -171,20 +190,52 @@ class PTUCombat extends Combat {
 
         // Maybe advance to the next round
         let round = this.round;
-        if ((this.round === 0) || (next === null) || (next >= this.turns.length)) {
-            return this.nextRound();
-        }
+        if (next === null && hasTrackedOriginalWish(this)) return this.nextRound(exhaustedTurnOrder);
+        if ((this.round === 0) || (next === null) || (next >= this.turns.length)) return this.nextRound();
 
         // Update the document, passing data through a hook first
         const updateData = { round, turn: next };
         const updateOptions = { advanceTime: CONFIG.time.turnTime, direction: 1 };
-        Hooks.callAll("combatTurn", this, updateData, updateOptions);
-        return this.update(updateData, updateOptions);
+        const wishForward = beginWishForward(this, updateData, updateOptions, () => game);
+        return this.#submitForward("combatTurn", updateData, updateOptions, wishForward);
+    }
+
+    /** A reorder can leave the last unacted combatant anywhere in the list. */
+    async nextRound(selection = null) {
+        if (!hasTrackedOriginalWish(this) || !this.started || !this.turns.length ||
+            (selection !== exhaustedTurnOrder && this.turn !== this.turns.length - 1) ||
+            (this.settings.skipDefeated && this.turns[0].isDefeated)) {
+            leaveWishForwardAtRoundBoundary(this);
+            return super.nextRound();
+        }
+
+        noteWishForwardEntry(this);
+        const updateData = { round: this.round + 1, turn: 0 };
+        const delta = this.getTimeDelta(this.round, this.turn, updateData.round, updateData.turn);
+        const updateOptions = { direction: 1, worldTime: { delta } };
+        const wishForward = beginWishForward(this, updateData, updateOptions, () => game, true);
+        if (!wishForward) return super.nextRound();
+        await this.#submitForward("combatRound", updateData, updateOptions, wishForward);
+        return this;
+    }
+
+    #submitForward(hook, updateData, updateOptions, wishForward) {
+        try {
+            Hooks.callAll(hook, this, updateData, updateOptions);
+            markWishForwardSubmission(wishForward, updateData, updateOptions, () => foundry.utils.randomID());
+            const operation = this.update(updateData, updateOptions);
+            watchWishForwardOperation(wishForward, operation);
+            return operation;
+        } finally {
+            finishWishForwardSubmission(wishForward);
+        }
     }
 
     /** @override */
     _onUpdate(changed, options, userId) {
         super._onUpdate(changed, options, userId);
+        const reindexed = observeWishInitiativeTurn(this, changed, options, userId);
+        const wishForward = reindexed ? null : observeWishForwardUpdate(this, changed, options, userId);
 
         if (!this.started) return;
 
@@ -200,15 +251,25 @@ class PTUCombat extends Combat {
         if (!(isRoundChange || isTurnChange)) return;
 
         Promise.resolve().then(async () => {
-            if (isNextRound || isNextTurn) {
-                const previousCombatant = this.combatants.get(previous.combatantId ?? "");
-                // Only the primary updater of the previous actor can end their turn
-                if (game.user === previousCombatant?.actor?.primaryUpdater) {
-                    const alreadyWent = previousCombatant.roundOfLastTurnEnd === previous.round //|| previousCombatant.bossTurns?.mainTurn.roundOfLastTurnEnd === previous.round;
-                    if (typeof previous.round === "number" && !alreadyWent) {
-                        await previousCombatant.endTurn({ round: previous.round });
+            if (!reindexed && (isNextRound || isNextTurn)) {
+                let outgoingReturned = false;
+                try {
+                    const previousCombatant = this.combatants.get(previous.combatantId ?? "");
+                    // Only the primary updater of the previous actor can end their turn
+                    if (game.user === previousCombatant?.actor?.primaryUpdater) {
+                        const alreadyWent = previousCombatant.roundOfLastTurnEnd === previous.round //|| previousCombatant.bossTurns?.mainTurn.roundOfLastTurnEnd === previous.round;
+                        if (typeof previous.round === "number" && !alreadyWent) {
+                            const endOptions = { round: previous.round };
+                            await previousCombatant.endTurn(endOptions,
+                                ...wishEndTurnArguments(wishForward, previousCombatant, endOptions.round));
+                            outgoingReturned = true;
+                        }
                     }
+                } finally {
+                    finishWishForwardOutgoing(wishForward, outgoingReturned);
                 }
+                const wishResolution = resolveOriginalWishTurn(wishForward);
+                if (wishResolution) await wishResolution;
 
                 // Only the primary updater of the current actor can start their turn
                 if (game.user === combatant?.actor?.primaryUpdater) {

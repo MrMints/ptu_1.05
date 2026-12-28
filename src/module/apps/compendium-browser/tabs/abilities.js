@@ -6,7 +6,7 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
         super(browser);
 
         this.searchFields = ["name"]
-        this.storeFields = ["name", "uuid", "type", "source", "img", "keywords"];
+        this.storeFields = ["name", "uuid", "type", "source", "sourceLabel", "img", "keywords"];
 
         this.index = ["img", "system.source.value", "system.keywords"];
 
@@ -51,6 +51,7 @@ export class CompendiumBrowserAbilitiesTab extends CompendiumBrowserTab {
                     img: abilityData.img,
                     uuid: `Compendium.${pack.collection}.${abilityData._id}`,
                     source: sourceSlug,
+                    sourceLabel: typeof source === "string" && source.trim() ? source : "",
                     keywords: abilityData.system.keywords
                 })
             }

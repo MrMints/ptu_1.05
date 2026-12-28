@@ -4,5 +4,8 @@
     </div>
     <div class="name">
         <a class="item-link">{{entry.name}}</a>
+        {{#if entry.sourceLabel}}
+            <br><small class="ability-source" title="{{entry.sourceLabel}}">{{entry.sourceLabel}}</small>
+        {{/if}}
     </div>
 </li>
