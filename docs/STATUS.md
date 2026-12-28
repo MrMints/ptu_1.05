@@ -4,7 +4,7 @@
 
 **[61 of 61 reviewed](validation/2026-12-27-core-61.md), 23 corrected in the candidate, zero pending.** The two unidentified entries in the original ledger are closed as historical exceptions. Their identities remain unknown. The archived classification count stays at 1,750 of 1,752.
 
-**[Alpha 2 remains private](test-builds/v1.0.0-alpha.2/README.md#release-checks).** The saved package passed offline integrity checks. Content selection failed. Asteroid Shot is available for new selection, the two Bubble Beam entries disagree on Damage Base, and three known Generation 9 records remain in the packs. Next, correct the release copy while preserving saved references, then recheck the rebuilt assets. Alpha 1 remains the public test version.
+**[Alpha 2 remains private](test-builds/v1.0.0-alpha.2/README.md#release-checks).** The saved package passed offline integrity checks. Content selection failed. Asteroid Shot is available for new selection, the two Bubble Beam entries disagree on Damage Base, and 124 records marked excluded in the source reviews remain in the packs. The default Species browser returned 120 excluded entries in the offline test. Next, correct the release copy while preserving saved references, then recheck the rebuilt assets. Alpha 1 remains the public test version.
 
 ### Original Wish timing on a distinct linked recipient
 

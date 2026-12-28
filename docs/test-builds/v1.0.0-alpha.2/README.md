@@ -40,9 +40,17 @@ The [completed 61-record audit](../../validation/2026-12-27-core-61.md) describe
 | Archive and manifest | All 6,877 entries matched the recorded digest of paths and contents. The external and internal manifests match. All declared scripts, styles, modules, languages and 15 pack paths are present. The version and proposed v-prefixed URLs agree. |
 | Compendiums | All 10,185 keys were preserved. Compared with Seven Fixes, 427 values changed across eight packs and 9,758 stayed identical. Readback matched the 23 corrected records and 38 unchanged records in the completed review. |
 | Isolated behavior | The packaged code passed 896 skill and capability combinations, 7,168 generated attacks, 40 Dilettante choices and two unchanged controls. The 59 Move references and one marker were blocked on both tested standalone paths. |
-| Supported content | Failed. The package contains all three [known excluded records](../../data/supported-content-scope.json). Their standalone guards worked in isolation. The [supported-content check](../../../tools/content-scope.mjs) still refuses the candidate. |
+| Supported content | Failed. All 124 [source exclusions](../../data/record-source-classification.json) remain in the packs. The [three standalone guards](../../data/supported-content-scope.json) worked in isolation. The [supported-content check](../../../tools/content-scope.mjs) refuses the candidate. |
 | New Move selection | Failed. With default source settings, the packaged Move browser returned Asteroid Shot and both spellings of Bubble Beam in simulated GM and player contexts. Both drop and compendium import checks accepted these records. |
 | Native verification | Deferred. The target is Foundry 13.351. The manifest retains its inherited 13.350 verified marker. Windows assembly, installation, transfers and migrations were not exercised. |
+
+### Source exclusions and new selection
+
+The original source reviews mark 122 species, one effect and one reference as excluded. All 124 IDs and document hashes match the extracted packs. The runtime scope list covers two of these species and the effect. With the default source settings, the packaged Species tab returned the other 120 excluded species in both simulated GM and player contexts. The evidence comes from the [original three](../../data/record-source-review/known-exclusions.json), [113 species](../../data/record-source-review/species-scope.json), [seven additional species](../../data/record-source-review/species-unmatched.json) and [one reference](../../data/record-source-review/references-c.json).
+
+The isolated generator also allowed Applin (`species.A0sBewaxj0epSaUU`) to reach Dipplin at level 20 with a random draw of 0.99, and Hydrapple at level 40. Turning off evolution preserved Applin. These tests stopped before actor creation. Across the packs, nine other records have 11 direct UUID links to excluded targets. Check those references before changing a release copy.
+
+The supported-content inventory separately reports 87 dependencies awaiting approval. All 87 targets exist and have [prior relationship reviews](../../data/record-dependency-review.json). Sixty-nine target hashes are unchanged and 18 Move targets changed in the candidate. Source review and release approval remain separate.
 
 ### Reproduce the content findings
 
