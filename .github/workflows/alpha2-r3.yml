@@ -1,4 +1,4 @@
-name: Verify the frozen Alpha 2 R3 files
+name: Stage the verified Alpha 2 R3 draft
 
 on:
   push:
@@ -8,14 +8,18 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Reproduce the Alpha 2 installer
+  draft:
+    name: Upload the exact R3 files to an unpublished GitHub draft
+    if: github.repository == 'MrMints/ptu_1.05' && github.actor == 'MrMints' && github.event.before == '94487d28e49b5bf68594b54b008b65817f2e43bb' && github.run_attempt == 1 && !github.event.forced
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Check out Alpha 2 files
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          ref: 94487d28e49b5bf68594b54b008b65817f2e43bb
           persist-credentials: false
       - name: Check out the pinned media from the same repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -37,3 +41,21 @@ jobs:
           python3 assembly/assemble.py media
           sha256sum -c SHA256SUMS.txt
           curl -fsSL --proto '=https' --retry 3 'https://raw.githubusercontent.com/MrMints/ptu_1.05/a11c8da6014fb9d83f8c99d5f38427ce1153f3da/system.json' | cmp - system.json
+      - name: Stage only this one prerelease, leaving it in draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: MrMints/ptu_1.05
+          TAG: v1.0.0-alpha.2
+          TARGET: a11c8da6014fb9d83f8c99d5f38427ce1153f3da
+          TITLE: 'PTU 1.05 Classic v1.0.0-alpha.2 — TEST ONLY'
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/commits/$TARGET" --jq .sha)" = "$TARGET"
+          gh api "repos/$GH_REPO/git/matching-refs/tags/$TAG" > tag-refs.json
+          jq -e 'length == 0' tag-refs.json
+          gh api "repos/$GH_REPO/releases" --paginate --jq '.[].tag_name' > version-list.txt
+          if grep -Fxq "$TAG" version-list.txt; then echo 'Version already exists.' >&2; exit 1; fi
+          gh release create "$TAG" --target "$TARGET" --title "$TITLE" \
+            --notes-file assembly/release-notes.md --draft --prerelease \
+            system.json system.zip SHA256SUMS.txt
+          gh api "repos/$GH_REPO/releases" --paginate --jq '.[] | select(.tag_name == "v1.0.0-alpha.2") | {id, draft, prerelease, target_commitish, assets: [.assets[] | {name, size, digest, state}]}'
