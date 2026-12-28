@@ -1,13 +1,31 @@
-# Pokemon Tabletop United 1.05
-This is a forked version of the Pokemon Carbon system from [animenerdfreddurst](https://github.com/animenerdfreddurst/pokemon_carbon)
+# PTU 1.05 Classic
 
-The intention of this fork is to bug fix, increase automation, and work on the newest foundry version.
+The original Pokémon Tabletop United 1.05 system for Foundry Virtual Tabletop. This project builds on [Pokémon Carbon](https://github.com/animenerdfreddurst/pokemon_carbon).
 
-## How to Install
-#### Release Build (V13)
+<!-- ptu-alpha:start -->
+## How to install Alpha 2
+
+**v1.0.0-alpha.2 · Test only · Foundry VTT 13.351**
+
+Use a fresh local Foundry user-data folder and a disposable world. Keep this alpha separate from existing PTU installations, campaigns and The Forge.
+
+1. Open **Setup → Game Systems → Install System**.
+2. Paste the [raw GitHub manifest](https://raw.githubusercontent.com/MrMints/ptu_1.05/a11c8da6014fb9d83f8c99d5f38427ce1153f3da/system.json) into **Manifest URL** and click **Install**.
+
+```text
+https://raw.githubusercontent.com/MrMints/ptu_1.05/a11c8da6014fb9d83f8c99d5f38427ce1153f3da/system.json
 ```
-THIS LINK IS NOT VALID
-```
+
+Check that the title says **PTU 1.05 Classic v1.0.0-alpha.2 (TEST ONLY)** before creating your test world. No earlier PTU installation is required.
+
+For manual setup, [download the complete system ZIP](https://github.com/MrMints/ptu_1.05/releases/download/v1.0.0-alpha.2/system.zip). Close Foundry and extract it into a new `Data/systems/ptu/` folder with `system.json` directly inside. GitHub’s source archives contain release documentation only.
+
+### Before you test
+
+This alpha passed offline checks. Native Foundry, Windows, multiplayer and campaign migration remain untested. Amber catalog labels identify entries that need a manual decision or are on hold for gameplay. An asterisk flags a link to one of those entries. Warnings do not disable automated effects.
+
+[Alpha 2 release notes](https://github.com/MrMints/ptu_1.05/releases/tag/v1.0.0-alpha.2) · [Checksums](https://github.com/MrMints/ptu_1.05/releases/download/v1.0.0-alpha.2/SHA256SUMS.txt) · [Catalog index](https://github.com/MrMints/ptu_1.05/blob/a11c8da6014fb9d83f8c99d5f38427ce1153f3da/Catalog.csv) · [All releases](https://github.com/MrMints/ptu_1.05/releases)
+<!-- ptu-alpha:end -->
 
 ## Special Thanks
 * [cswendrowski](https://github.com/cswendrowski) for starting Foundry
