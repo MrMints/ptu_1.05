@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 2026-12-27 · Core audit closed and Alpha 2 checked
+
+- Closed the [61-record review](docs/validation/2026-12-27-core-61.md) with two historical exceptions and no outstanding review work. Preserved both the ledger and all 23 candidate corrections.
+- Recorded the [offline package results and content issues](docs/test-builds/v1.0.0-alpha.2/README.md#release-checks). This documentation update leaves the system, release assets and download links unchanged.
+
 ### 2026-12-27 · Core audit and Alpha 2 preparation
 
 - Reviewed 59 Move references, Dilettante Rank 1 and the Expand Horizons Pokémon Edge helper. Added a [record-level review](docs/validation/2026-12-27-core-61.md) with repeatable checks against the frozen sources.

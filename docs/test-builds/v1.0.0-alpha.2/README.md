@@ -16,7 +16,7 @@ Use a new, empty local user-data directory and a throwaway world. Keep this buil
 
 ## Publication remains pending
 
-This build retains inherited records for compatibility, including unsupported content from Generation 9 or later. Content filtering remains incomplete. The fixed audit cohort is separate from the full compendium inventory. The historical audit still lacks the original membership proof for two non-Move rows. No release tag or public download is implied by this manifest. Do not use a normal source checkout as a replacement for the packaged build.
+This build retains inherited records for compatibility, including unsupported content from Generation 9 or later. Content filtering remains incomplete. The fixed audit cohort is separate from the full compendium inventory. The completed Core audit preserves two historical exceptions. No release tag or public download is implied by this manifest. Do not use a normal source checkout as a replacement for the packaged build.
 
 Core references include pp. 33, 60, 86, 88, 108, 200–205, 236–243, 305, 399 and 413. Optional revisions remain separate. No rulebooks or world data are included.
 
@@ -29,6 +29,38 @@ The candidate contains 6,877 archive entries. Of these, 6,835 match the Seven Fi
 | `system.json` | 4728 | `d2bf92414517019c5e22e23e55e19294b5cc2c0b1e12aa77fc89bc2df71683a5` |
 | `system.zip` | 1115086554 | `0344efa59277a89a99f55b4231e522e268a37e6aec409ae84ee4e91d17f94cec` |
 
-The [61-record audit](../../validation/2026-12-27-core-61.md) describes the checked rules and outstanding evidence. This documentation branch does not contain the standalone test ZIP. A standard development build will not reproduce the candidate.
+The [completed 61-record audit](../../validation/2026-12-27-core-61.md) describes the checked rules and the two historical exceptions. This documentation branch does not contain the standalone test ZIP. A standard development build will not reproduce the candidate.
 
-Before publication, reconcile unsupported content, validate the exact candidate on an isolated Foundry installation, and record the release decision. If any asset changes, repeat the checks and replace both hashes. Do not redirect existing installers to an absent tag.
+## Release checks
+
+**27 December 2026 · Held for content corrections.** The results below apply to the two asset hashes above. The three saved parts and assembly kit were retrieved again and verified against the recorded checksums. The Python assembler reproduced the ZIP byte for byte and refused to overwrite it on a second run.
+
+| Check | Result |
+| --- | --- |
+| Archive and manifest | All 6,877 entries matched the recorded digest of paths and contents. The external and internal manifests match. All declared scripts, styles, modules, languages and 15 pack paths are present. The version and proposed v-prefixed URLs agree. |
+| Compendiums | All 10,185 keys were preserved. Compared with Seven Fixes, 427 values changed across eight packs and 9,758 stayed identical. Readback matched the 23 corrected records and 38 unchanged records in the completed review. |
+| Isolated behavior | The packaged code passed 896 skill and capability combinations, 7,168 generated attacks, 40 Dilettante choices and two unchanged controls. The 59 Move references and one marker were blocked on both tested standalone paths. |
+| Supported content | Failed. All 124 [source exclusions](../../data/record-source-classification.json) remain in the packs. The [three standalone guards](../../data/supported-content-scope.json) worked in isolation. The [supported-content check](../../../tools/content-scope.mjs) refuses the candidate. |
+| New Move selection | Failed. With default source settings, the packaged Move browser returned Asteroid Shot and both spellings of Bubble Beam in simulated GM and player contexts. Both drop and compendium import checks accepted these records. |
+| Native verification | Deferred. The target is Foundry 13.351. The manifest retains its inherited 13.350 verified marker. Windows assembly, installation, transfers and migrations were not exercised. |
+
+### Source exclusions and new selection
+
+The original source reviews mark 122 species, one effect and one reference as excluded. All 124 IDs and document hashes match the extracted packs. The runtime scope list covers two of these species and the effect. With the default source settings, the packaged Species tab returned the other 120 excluded species in both simulated GM and player contexts. The evidence comes from the [original three](../../data/record-source-review/known-exclusions.json), [113 species](../../data/record-source-review/species-scope.json), [seven additional species](../../data/record-source-review/species-unmatched.json) and [one reference](../../data/record-source-review/references-c.json).
+
+The isolated generator also allowed Applin (`species.A0sBewaxj0epSaUU`) to reach Dipplin at level 20 with a random draw of 0.99, and Hydrapple at level 40. Turning off evolution preserved Applin. These tests stopped before actor creation. Across the packs, nine other records have 11 direct UUID links to excluded targets. Check those references before changing a release copy.
+
+The supported-content inventory separately reports 87 dependencies awaiting approval. All 87 targets exist and have [prior relationship reviews](../../data/record-dependency-review.json). Sixty-nine target hashes are unchanged and 18 Move targets changed in the candidate. Source review and release approval remain separate.
+
+### Reproduce the content findings
+
+Using a disposable extraction of the ZIP above, inspect the Moves pack by document ID. Run the [browser](../../../src/module/apps/compendium-browser/tabs/moves.js) against the packaged pack index with the default source settings. Check both the drop and compendium import paths. The offline check used the packaged methods with simulated Foundry objects.
+
+- `moves.5tMneV1YLxv83bsb` is Asteroid Shot. It must be excluded from new selection. Three species reference the ID.
+- `moves.0O3ntZlEtOYU7vqT` is Bubble Beam with Damage Base 8 (Core p. 432). Its older spelling, `moves.MkQLfqYsti5jwzTm`, appears as a second choice with Damage Base 7. Eleven species and two Features link to the older ID. Preserve those references and saved copies while reconciling the two entries.
+
+### Release metadata
+
+Alpha 1 is the published test release. [PR 5](https://github.com/MrMints/ptu_1.05/pull/5) also targets Alpha 1. The development branch still builds 4.4.3. Its draft workflow expects an unprefixed version in the download URL and a dated changelog heading with a hyphen. The candidate uses a v-prefixed tag and a parenthesized date. Running that workflow against the development branch would not reproduce this candidate.
+
+Keep existing install links in place until the replacement assets are approved and publicly reachable. Recheck content scope, references, the dated changelog, both manifests and new checksums after any rebuild. A release decision is separate from closing the audit.
